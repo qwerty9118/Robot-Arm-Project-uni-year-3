@@ -1,0 +1,72 @@
+function [configSoln] = CartesianMover6(X,Y,Z,A,B,C,node,num)
+%CartesianMover6 Summary of this function goes here
+%   Detailed explanation goes here
+
+% Subscribe to joint_states, create publisher
+sub_js = ros2subscriber(node,'/joint_states');
+pub = ros2publisher(node,"/joint_demands", "sensor_msgs/JointState");
+
+mover6 = importrobot('CPMOVER6.urdf');
+
+% Publish number of points in line
+pubNum = ros2publisher(node,"/num_points", "std_msgs/Int16");
+msgNum = ros2message(pubNum);
+msgNum.data = int16(num);
+send(pubNum, msgNum);
+
+
+%get current joint angles
+currentConfig = mover6.homeConfiguration;
+pos = receive(sub_js).position';
+currentConfig(1).JointPosition = pos(1);
+currentConfig(2).JointPosition = pos(2);
+currentConfig(3).JointPosition = pos(3);
+currentConfig(4).JointPosition = pos(4);
+currentConfig(5).JointPosition = pos(5);
+currentConfig(6).JointPosition = pos(6);
+
+%get current XYZABC
+currentTform=getTransform(mover6,currentConfig,'link6','base_link');
+currentTrans=tform2trvec(currentTform)
+currentRot=tform2eul(currentTform)
+
+%make a line of num points
+transLine = [linspace(currentTrans(1), X, num)' linspace(currentTrans(2), Y, num)' linspace(currentTrans(3), Z, num)']
+rotLine = [linspace(currentRot(1), A, num)' linspace(currentRot(2), B, num)' linspace(currentRot(3), C, num)']
+
+%ik.SolverParameters
+weights = [0.25 0.25 0.25 1 1 1];
+initialGuess = mover6.homeConfiguration;
+ik = inverseKinematics('RigidBodyTree', mover6);
+
+
+for i = 1:num
+
+    Tform = trvec2tform(transLine(i,:)) * eul2tform(rotLine(i,:));
+    configSoln = ik('link6', Tform, weights, initialGuess);
+
+    position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
+        configSoln(3).JointPosition  configSoln(4).JointPosition  ...
+        configSoln(5).JointPosition  configSoln(6).JointPosition]
+
+    msg = ros2message(pub);
+
+    % msg.Name = [configSoln(1).JointName, configSoln(2).JointName, configSoln(3).JointName, configSoln(4).JointName, configSoln(5).JointName, configSoln(6).JointName];
+    msg.position = position;
+
+    %showdetails(msg)
+
+    send(pub, msg);
+    
+
+end
+
+
+
+end
+
+
+
+
+
+

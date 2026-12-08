@@ -1,0 +1,24 @@
+
+
+mover6 = importrobot('CPMOVER6.urdf');
+tform=getTransform(mover6,mover6.homeConfiguration,'link6','base_link');
+trans=tform2trvec(tform);
+rot=tform2eul(tform);
+
+sub_js = ros2subscriber(envDomainNode,'/joint_states');
+currentConfig = mover6.homeConfiguration;
+pos = receive(sub_js).position';
+currentConfig(1).JointPosition = pos(1);
+currentConfig(2).JointPosition = pos(2);
+currentConfig(3).JointPosition = pos(3);
+currentConfig(4).JointPosition = pos(4);
+currentConfig(5).JointPosition = pos(5);
+currentConfig(6).JointPosition = pos(6);
+
+currtform=getTransform(mover6,currentConfig,'link6','base_link');
+
+CartesianMover6(trans(1), trans(2), trans(3), rot(1), rot(2), rot(3), envDomainNode)
+
+% CartesianMover6(0.35, 0, 0.4425, 0, 1.5708, 0,envDomainNode)
+
+
