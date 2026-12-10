@@ -60,12 +60,13 @@ private:
 	void topic_numPointsCallback(const std_msgs::msg::Int16::SharedPtr msg) 
 	{
 		num_points = msg->data;
+		RCLCPP_INFO(this->get_logger(),"Number of points: %i", num_points);
     }
 
 	void topic_jointStatesCallback(const sensor_msgs::msg::JointState::SharedPtr msg) 
 	{
 		//std::cout << "Number of points in line: " << num_points;
-		std::cout << " " << point_stack.size();
+		//std::cout << " " << point_stack.size() << std::flush;
 		int i=0;
 		for(std::vector<double>::const_iterator it = msg->position.begin(); it != msg->position.end(); ++it) {
 			if(i==0) {
@@ -97,16 +98,32 @@ private:
 
 		std::array<float, 6> new_point;
 
+		if (point_stack.size() == 0) {
+			pointReached = false;
+		}
+
+		if (point_stack.size() >= num_points) {
+
+			current_point_i = 0;
+
+			point_stack = {};
+
+			pointReached = false;
+
+		}
+
 
 		int i=0;
 		for(std::vector<double>::const_iterator it = msg->position.begin(); it != msg->position.end(); ++it) {
 			if(i>=0 && i <= 5) {
 				new_point[i] = *it;
 			}
-		i++;
+			i++;
 		}
 
 		point_stack.push_back(new_point);
+
+		RCLCPP_INFO(this->get_logger(),"%i", point_stack.size());
 
 		desired_states=true;
 		//RCLCPP_INFO(this->get_logger(),"Received State %f\t%f\t%f\t%f\t%f\t%f", joint1_angle, joint2_angle, joint3_angle, joint4_angle, joint5_angle, joint6_angle);
@@ -143,62 +160,101 @@ private:
 		
 
 		if(known_states && desired_states) {
+			
+			//int i = 0;
+
 			while(1) {
 
+				currentPoint = point_stack[current_point_i];
+				jointdemand_1 = currentPoint[0];
+				jointdemand_1 = currentPoint[1];
+				jointdemand_1 = currentPoint[2];
+				jointdemand_1 = currentPoint[3];
+				jointdemand_1 = currentPoint[4];
+				jointdemand_1 = currentPoint[5];
+
+				bool reached_point = true;
+
+				//RCLCPP_INFO(this->get_logger(),"START - point reached: %i", current_point_i);
 
 
+				if(pointReached == false) {
+					if(abs(jointdemand_1-joint1_angle)>0.03) {
+						send_msg(0.25*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
+						reached_point = false;
+					}
+					if(abs(jointdemand_1-joint1_angle)<0.03) {
+						send_msg(0,"joint1");
+					}
 
+					if(abs(jointdemand_2-joint2_angle)>0.03) {
+						send_msg(0.25*(jointdemand_2-joint2_angle)/abs(jointdemand_2-joint2_angle), "joint2");
+						reached_point = false;
+					}
+					if(abs(jointdemand_2-joint2_angle)<0.03) {
+						send_msg(0,"joint2");
+					}
 
-				if(abs(jointdemand_1-joint1_angle)>0.03) {
-					send_msg(0.25*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
-				}
-				if(abs(jointdemand_1-joint1_angle)<0.03) {
-					send_msg(0,"joint1");
+					if(abs(jointdemand_3-joint3_angle)>0.03) {
+						send_msg(0.25*(jointdemand_3-joint3_angle)/abs(jointdemand_3-joint3_angle), "joint3");
+						reached_point = false;
+					}
+					if(abs(jointdemand_3-joint3_angle)<0.03) {
+						send_msg(0,"joint3");
+					}
+
+					if(abs(jointdemand_4-joint4_angle)>0.03) {
+						send_msg(0.25*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
+						reached_point = false;
+					}
+					if(abs(jointdemand_4-joint4_angle)<0.03) {
+						send_msg(0,"joint4");
+					}
+
+					if(abs(jointdemand_5-joint5_angle)>0.03) {
+						send_msg(0.1*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
+						reached_point = false;
+					}
+					if(abs(jointdemand_5-joint5_angle)<0.03) {
+						send_msg(0,"joint5");
+					}
+
+					if(abs(jointdemand_6-joint6_angle)>0.03) {
+						send_msg(0.1*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
+						reached_point = false;
+					}
+					if(abs(jointdemand_6-joint6_angle)<0.03) {
+						send_msg(0,"joint6");
+
+					}
 				}
 
-				if(abs(jointdemand_2-joint2_angle)>0.03) {
-					send_msg(0.25*(jointdemand_2-joint2_angle)/abs(jointdemand_2-joint2_angle), "joint2");
-				}
-				if(abs(jointdemand_2-joint2_angle)<0.03) {
-					send_msg(0,"joint2");
+				if (reached_point == true) {
+
+					current_point_i++;
+
+					if(current_point_i > 9) {
+						current_point_i = 0;
+						pointReached = true;
+					}
+
+					RCLCPP_INFO(this->get_logger(),"point reached: %i", current_point_i);
+
 				}
 
-				if(abs(jointdemand_3-joint3_angle)>0.03) {
-					send_msg(0.25*(jointdemand_3-joint3_angle)/abs(jointdemand_3-joint3_angle), "joint3");
-				}
-				if(abs(jointdemand_3-joint3_angle)<0.03) {
-					send_msg(0,"joint3");
-				}
-
-				if(abs(jointdemand_4-joint4_angle)>0.03) {
-					send_msg(0.25*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
-				}
-				if(abs(jointdemand_4-joint4_angle)<0.03) {
-					send_msg(0,"joint4");
-				}
-
-				if(abs(jointdemand_5-joint5_angle)>0.03) {
-					send_msg(0.1*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
-				}
-				if(abs(jointdemand_5-joint5_angle)<0.03) {
-					send_msg(0,"joint5");
-				}
-
-				if(abs(jointdemand_6-joint6_angle)>0.03) {
-					send_msg(0.1*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
-				}
-				if(abs(jointdemand_6-joint6_angle)<0.03) {
-					send_msg(0,"joint6");
-				}
 			}
 			loop_rate.sleep();
 		}
 	}
 	bool known_states = false;
 	bool desired_states = false;
-	int num_points = 0;
+	unsigned int num_points = 0;
+	bool pointReached = true;
+	int current_point_i = 0;
+
 
 	std::vector< std::array<float, 6> > point_stack = {};
+	std::array<float, 6> currentPoint;
 
 	float joint1_angle, joint2_angle, joint3_angle, joint4_angle, joint5_angle, joint6_angle; 
 	float jointdemand_1, jointdemand_2, jointdemand_3, jointdemand_4, jointdemand_5, jointdemand_6; 
