@@ -30,13 +30,11 @@ input YOUR TOKEN *not* your password
 
 Run "transfer-to-docker.sh" in CurrentGodotSIM
 
-I would recommend renaming "transfer-from-docker.sh" to "transfer-from-docker.sh.disabled"
-so as to not accidentally overwrite your code. I don't think there's any reason to transfer
-from docker with this setup.
 
+Install sublime merge -> https://www.sublimemerge.com/
+in sublime merge, open a repository (top left menu, file > open repository)
+select the src folder (CurrentGodotSIM\scripts\basic_movement\basic_movement\src)
 
-the "ros2_ws" folder in the lab computers is equivalent to the "mover6-project" folder that
-you start in when you launch a docker terminal.
 
 
 
@@ -52,7 +50,16 @@ Running stuff:
 Tips:
 
 You'll want to open new terminals by running the script rather than typing the command in every time I think.
+
 "/opt/mover6-project" is exactly the same as "/opt/ros2_ws" (or something similar) from the lab computers. Treat it as the same thing, it shouldn't change how anything works.
+(this is the same folder you start in when you open a terminal for the robot)
+
+I would recommend renaming "transfer-from-docker.sh" to "transfer-from-docker.sh.disabled"
+so as to not accidentally overwrite your code. I don't think there's any reason to transfer
+from docker with this setup.
+
+I would also recommend renaming "build-mover6.sh" to "build-mover6.sh.disabled"
+so you don't reset the simulation by accident.
 
 
 
@@ -98,6 +105,45 @@ source ros2
 > colcon build --packages-select basic_movement
 > source install/setup.bash
 > ros2 run basic_movement GoalMovementMover6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Installation help:
+
+
+WSL:
+start menu, search for "Turn Windows features on or off"
+	Enable "Virtual Machine Platform" and "Windows Subsystem for Linux"
+	restart windows
+open powershell as admin
+wsl --shutdown
+wsl --update --web-download
+wsl --install -d Ubuntu-24.04
+
+
+Docker:
+use default options for everything
+
+
+
+
+
+
+
+
+
+
 
 
 
