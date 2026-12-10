@@ -1,0 +1,166 @@
+
+
+Try:
+> git --version
+If no git installed (the command output'll error if no git):
+install git -> https://git-scm.com/install/windows
+
+
+Go into the src folder inside CurrentGodotSIM (CurrentGodotSIM\scripts\basic_movement\basic_movement\src)
+Open command line in current folder
+> git init -b "main"
+Create new blank text file called "TEMP" (if folder is empty)
+> git add .
+> git config --global user.email "you@example.com" CHANGE THIS TO YOUR EMAIL
+> git commit -m "TEMP"
+> git remote add origin https://github.com/qwerty9118/Robot-Arm-Project-uni-year-3.git
+> git fetch --all
+> git reset --hard origin/main
+> git branch -u origin/main main
+
+Create a token (probably "classic" is easiest) -> https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+	Remember to copy the token somewhere safe! You'll have to regenerate it and put it in again if you lose it, and it won't show again if you leave the webpage.
+> git config credential.helper store
+> git push
+input username
+input YOUR TOKEN *not* your password
+	(copying the token and right-clicking once with the command window
+	selected should paste it in, it will not show you the output)
+
+
+Run "transfer-to-docker.sh" in CurrentGodotSIM
+
+I would recommend renaming "transfer-from-docker.sh" to "transfer-from-docker.sh.disabled"
+so as to not accidentally overwrite your code. I don't think there's any reason to transfer
+from docker with this setup.
+
+
+the "ros2_ws" folder in the lab computers is equivalent to the "mover6-project" folder that
+you start in when you launch a docker terminal.
+
+
+
+
+
+
+
+
+Running stuff:
+
+
+
+Tips:
+
+You'll want to open new terminals by running the script rather than typing the command in every time I think.
+"/opt/mover6-project" is exactly the same as "/opt/ros2_ws" (or something similar) from the lab computers. Treat it as the same thing, it shouldn't change how anything works.
+
+
+
+Startup sequence:
+
+Open Docker
+run "run-mover6.sh"
+Open TigerVNC
+	VNC server: localhost:5900
+	press connect
+run "docker-terminal.bat"
+
+
+
+Sourcing ROS2 in a terminal:
+
+> source /opt/ros/jazzy/setup.bash
+> ros2 topic list
+(sometimes this needs to be done twice, you want to see all the topics including /JointJog)
+(do this in every terminal)
+
+
+
+Running Matlab:
+
+open terminal (docker-terminal.bat)
+source ros2
+> matlab
+(sign in, then press cancel instead of open)
+> matlab
+(sign in again)
+(wait a bit, check terminal)
+Matlab should be running (without GUI)
+you can tell it which matlab files to run by cd'ing into the folder and type the name of the file.
+
+
+
+Building and running C++:
+
+open terminal (docker-terminal.bat)
+source ros2
+> cd scripts/basic_movement
+> colcon build --packages-select basic_movement
+> source install/setup.bash
+> ros2 run basic_movement GoalMovementMover6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SECRET SECTION FOR CONNECTING THE VIRTUAL MACHINE TO GIT:
+
+
+For robot simulation:
+> apt-get update && apt-get install -y git
+> cd scripts/basic_movement/basic_movement/src
+
+Go into src folder
+Open command line in current folder
+> git init -b "main"
+Create new blank text file called "TEMP" (if folder is empty)
+> git add .
+> git config --global user.email "you@example.com" CHANGE THIS TO YOUR EMAIL
+> git commit -m "TEMP"
+> git remote add origin https://github.com/qwerty9118/Robot-Arm-Project-uni-year-3.git
+> git fetch --all
+> git reset --hard origin/main
+> git branch -u origin/main main
+
+Create a token (probably "classic" is easiest) -> https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+> git config credential.helper store
+> git push
+input username
+input YOUR TOKEN *not* your password
+	(copying the token and right-clicking once with the command window
+	selected should paste it in, it will not show you the output)
+
+
+
+To upload files from robot simulation to github:
+	Be in /opt/mover6-project/scripts/basic_movement/basic_movement/src
+	> git add .
+	> git commit -m "YOUR UPDATE MESSAGE HERE"
+	> git pull
+	sometimes> git merge
+	> git push
+
+
+
+
+
