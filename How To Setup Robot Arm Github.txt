@@ -133,6 +133,7 @@ wsl --install -d Ubuntu-24.04
 
 
 Docker:
+INSTALL VERSION 4.99.0
 use default options for everything
 
 
