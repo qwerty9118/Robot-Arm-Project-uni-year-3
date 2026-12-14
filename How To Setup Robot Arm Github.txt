@@ -1,8 +1,4 @@
 
-HELLO THIS IS TEMPORARY
-
-
-
 
 Try:
 > git --version
@@ -65,6 +61,10 @@ from docker with this setup.
 I would also recommend renaming "build-mover6.sh" to "build-mover6.sh.disabled"
 so you don't reset the simulation by accident.
 
+To turn everything off and restart the sim if something breaks:
+Open a normal windows command window
+> wsl --shutdown
+
 
 
 Startup sequence:
@@ -99,6 +99,10 @@ source ros2
 Matlab should be running (without GUI)
 you can tell it which matlab files to run by cd'ing into the folder and type the name of the file.
 
+Set the domain nodes for ROS2 in Matlab:
+> setenv("ROS_DOMAIN_ID","0")
+> envDomainNode = ros2node("/env_domain_node")
+
 
 
 Building and running C++:
@@ -111,7 +115,7 @@ source ros2
 > ros2 run basic_movement GoalMovementMover6
 
 
-
+Current bug: go into scripts/scripts/basic_movement instead.
 
 
 
