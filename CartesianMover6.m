@@ -57,6 +57,8 @@ for i = 1:num
     %showdetails(msg)
 
     send(pub, msg);
+
+    pause(0.05)
     
 
 end

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Skink, Basement dweller, qwerty9118
+// Skink, Henby, qwerty9118
 
 #include <chrono>
 #include <memory>
@@ -99,7 +99,7 @@ private:
 		std::array<float, 6> new_point;
 
 		if (point_stack.size() == 0) {
-			pointReached = false;
+			endReached = false;
 		}
 
 		if (point_stack.size() >= num_points) {
@@ -108,12 +108,12 @@ private:
 
 			point_stack = {};
 
-			pointReached = false;
+			endReached = false;
 
 		}
 
 
-		int i=0;
+		int i = 0;
 		for(std::vector<double>::const_iterator it = msg->position.begin(); it != msg->position.end(); ++it) {
 			if(i>=0 && i <= 5) {
 				new_point[i] = *it;
@@ -123,7 +123,7 @@ private:
 
 		point_stack.push_back(new_point);
 
-		RCLCPP_INFO(this->get_logger(),"%i", point_stack.size());
+		RCLCPP_INFO(this->get_logger(),"%i\t%f", point_stack.size(),new_point[1]);
 
 		desired_states=true;
 		//RCLCPP_INFO(this->get_logger(),"Received State %f\t%f\t%f\t%f\t%f\t%f", joint1_angle, joint2_angle, joint3_angle, joint4_angle, joint5_angle, joint6_angle);
@@ -156,29 +156,30 @@ private:
 		// jointdemand_5=0.2;
 		// jointdemand_6=0.2;
 
-
+		
 		
 
 		if(known_states && desired_states) {
 			
-			//int i = 0;
+			int i = 0;
+			current_point_i = 0;
 
 			while(1) {
 
 				currentPoint = point_stack[current_point_i];
 				jointdemand_1 = currentPoint[0];
-				jointdemand_1 = currentPoint[1];
-				jointdemand_1 = currentPoint[2];
-				jointdemand_1 = currentPoint[3];
-				jointdemand_1 = currentPoint[4];
-				jointdemand_1 = currentPoint[5];
+				jointdemand_2 = currentPoint[1];
+				jointdemand_3 = currentPoint[2];
+				jointdemand_4 = currentPoint[3];
+				jointdemand_5 = currentPoint[4];
+				jointdemand_6 = currentPoint[5];
 
 				bool reached_point = true;
 
 				//RCLCPP_INFO(this->get_logger(),"START - point reached: %i", current_point_i);
 
 
-				if(pointReached == false) {
+				if(endReached == false) {
 					if(abs(jointdemand_1-joint1_angle)>0.03) {
 						send_msg(0.25*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
 						reached_point = false;
@@ -233,15 +234,13 @@ private:
 
 					current_point_i++;
 
-					if(current_point_i > 9) {
+					if(current_point_i > num_points - 1) {
 						current_point_i = 0;
-						pointReached = true;
+						endReached = true;
+
+						RCLCPP_INFO(this->get_logger(),"point reached: %i", current_point_i);
 					}
-
-					RCLCPP_INFO(this->get_logger(),"point reached: %i", current_point_i);
-
 				}
-
 			}
 			loop_rate.sleep();
 		}
@@ -249,7 +248,7 @@ private:
 	bool known_states = false;
 	bool desired_states = false;
 	unsigned int num_points = 0;
-	bool pointReached = true;
+	bool endReached = true;
 	int current_point_i = 0;
 
 
