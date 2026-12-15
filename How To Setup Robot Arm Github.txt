@@ -1,44 +1,5 @@
 
 
-Try:
-> git --version
-If no git installed (the command output'll error if no git):
-install git -> https://git-scm.com/install/windows
-
-
-Go into the src folder inside CurrentGodotSIM (CurrentGodotSIM\scripts\basic_movement\basic_movement\src)
-Open command line in current folder
-> git init -b "main"
-Create new blank text file called "TEMP" (if folder is empty)
-> git add .
-> git config --global user.email "you@example.com" CHANGE THIS TO YOUR EMAIL
-> git commit -m "TEMP"
-> git remote add origin https://github.com/qwerty9118/Robot-Arm-Project-uni-year-3.git
-> git fetch --all
-> git reset --hard origin/main
-> git branch -u origin/main main
-
-Create a token (probably "classic" is easiest) -> https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
-	Remember to copy the token somewhere safe! You'll have to regenerate it and put it in again if you lose it, and it won't show again if you leave the webpage.
-> git config credential.helper store
-> git push
-input username
-input YOUR TOKEN *not* your password
-	(copying the token and right-clicking once with the command window
-	selected should paste it in, it will not show you the output)
-
-
-Run "transfer-to-docker.sh" in CurrentGodotSIM
-
-
-Install sublime merge -> https://www.sublimemerge.com/
-in sublime merge, open a repository (top left menu, file > open repository)
-select the src folder (CurrentGodotSIM\scripts\basic_movement\basic_movement\src)
-
-
-
-
-
 
 
 
@@ -53,13 +14,6 @@ You'll want to open new terminals by running the script rather than typing the c
 
 "/opt/mover6-project" is exactly the same as "/opt/ros2_ws" (or something similar) from the lab computers. Treat it as the same thing, it shouldn't change how anything works.
 (this is the same folder you start in when you open a terminal for the robot)
-
-I would recommend renaming "transfer-from-docker.sh" to "transfer-from-docker.sh.disabled"
-so as to not accidentally overwrite your code. I don't think there's any reason to transfer
-from docker with this setup.
-
-I would also recommend renaming "build-mover6.sh" to "build-mover6.sh.disabled"
-so you don't reset the simulation by accident.
 
 To turn everything off and restart the sim if something breaks:
 Open a normal windows command window
@@ -115,7 +69,8 @@ source ros2
 > ros2 run basic_movement GoalMovementMover6
 
 
-Current bug: go into scripts/scripts/basic_movement instead.
+
+
 
 
 
@@ -143,6 +98,73 @@ wsl --install -d Ubuntu-24.04
 Docker:
 INSTALL VERSION 4.99.0
 use default options for everything
+
+
+IMPORTANT:
+Edit "transfer-to-docker.sh"
+Change the backslash on line 3 to a forward slash
+Save and close
+
+
+I would recommend renaming "transfer-from-docker.sh" to "transfer-from-docker.sh.disabled"
+so as to not accidentally overwrite your code. I don't think there's any reason to transfer
+from docker with this setup.
+
+I would also recommend renaming "build-mover6.sh" to "build-mover6.sh.disabled"
+so you don't reset the simulation by accident.
+
+
+
+
+
+
+
+
+
+Try:
+> git --version
+If no git installed (the command output'll error if no git):
+install git -> https://git-scm.com/install/windows
+
+
+Go into the src folder inside CurrentGodotSIM (CurrentGodotSIM\scripts\basic_movement\basic_movement\src)
+Open command line in current folder
+> git init -b "main"
+Create new blank text file called "TEMP" (if folder is empty)
+> git add .
+> git config --global user.email "you@example.com" CHANGE THIS TO YOUR EMAIL
+> git commit -m "TEMP"
+> git remote add origin https://github.com/qwerty9118/Robot-Arm-Project-uni-year-3.git
+> git fetch --all
+> git reset --hard origin/main
+> git branch -u origin/main main
+
+Create a token (probably "classic" is easiest) -> https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+	Remember to copy the token somewhere safe! You'll have to regenerate it and put it in again if you lose it, and it won't show again if you leave the webpage.
+> git config credential.helper store
+> git push
+input username
+input YOUR TOKEN *not* your password
+	(copying the token and right-clicking once with the command window
+	selected should paste it in, it will not show you the output)
+
+
+Run "transfer-to-docker.sh" in CurrentGodotSIM
+
+
+Install sublime merge -> https://www.sublimemerge.com/
+in sublime merge, open a repository (top left menu, file > open repository)
+select the src folder (CurrentGodotSIM\scripts\basic_movement\basic_movement\src)
+
+
+
+
+
+
+
+
+
+
 
 
 
