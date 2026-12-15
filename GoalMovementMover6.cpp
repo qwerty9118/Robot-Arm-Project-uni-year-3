@@ -232,7 +232,7 @@ private:
 
 				if (reached_point == true) {
 
-					std::this_thread::sleep_for(1s);
+					//std::this_thread::sleep_for(1s);
 
 					current_point_i++;
 
