@@ -28,6 +28,7 @@ run "run-mover6.sh"
 Open TigerVNC
 	VNC server: localhost:5900
 	press connect
+run "transfer-to-docker.sh"
 run "docker-terminal.bat"
 
 
