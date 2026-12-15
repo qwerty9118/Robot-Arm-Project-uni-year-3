@@ -59,6 +59,9 @@ Set the domain nodes for ROS2 in Matlab:
 > setenv("ROS_DOMAIN_ID","0")
 > envDomainNode = ros2node("/env_domain_node")
 
+Extra command for our code:
+> CartesianMover6(0.25, 0, 0.4425, 0, 1.5708, 0,envDomainNode, 10)
+
 
 
 Building and running C++:
