@@ -179,10 +179,9 @@ private:
 
 				//RCLCPP_INFO(this->get_logger(),"START - point reached: %i", current_point_i);
 
-
 				if(endReached == false) {
 					if(abs(jointdemand_1-joint1_angle)>0.03) {
-						send_msg(0.25*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
+						send_msg(overide*0.25*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
 						reached_point = false;
 					}
 					if(abs(jointdemand_1-joint1_angle)<0.03) {
@@ -190,7 +189,7 @@ private:
 					}
 
 					if(abs(jointdemand_2-joint2_angle)>0.03) {
-						send_msg(0.25*(jointdemand_2-joint2_angle)/abs(jointdemand_2-joint2_angle), "joint2");
+						send_msg(overide*0.25*(jointdemand_2-joint2_angle)/abs(jointdemand_2-joint2_angle), "joint2");
 						reached_point = false;
 					}
 					if(abs(jointdemand_2-joint2_angle)<0.03) {
@@ -198,7 +197,7 @@ private:
 					}
 
 					if(abs(jointdemand_3-joint3_angle)>0.03) {
-						send_msg(0.25*(jointdemand_3-joint3_angle)/abs(jointdemand_3-joint3_angle), "joint3");
+						send_msg(overide*0.25*(jointdemand_3-joint3_angle)/abs(jointdemand_3-joint3_angle), "joint3");
 						reached_point = false;
 					}
 					if(abs(jointdemand_3-joint3_angle)<0.03) {
@@ -206,7 +205,7 @@ private:
 					}
 
 					if(abs(jointdemand_4-joint4_angle)>0.03) {
-						send_msg(0.25*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
+						send_msg(overide*0.25*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
 						reached_point = false;
 					}
 					if(abs(jointdemand_4-joint4_angle)<0.03) {
@@ -214,7 +213,7 @@ private:
 					}
 
 					if(abs(jointdemand_5-joint5_angle)>0.03) {
-						send_msg(0.1*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
+						send_msg(overide*0.1*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
 						reached_point = false;
 					}
 					if(abs(jointdemand_5-joint5_angle)<0.03) {
@@ -222,7 +221,7 @@ private:
 					}
 
 					if(abs(jointdemand_6-joint6_angle)>0.03) {
-						send_msg(0.1*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
+						send_msg(overide*0.1*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
 						reached_point = false;
 					}
 					if(abs(jointdemand_6-joint6_angle)<0.03) {
@@ -232,6 +231,8 @@ private:
 				}
 
 				if (reached_point == true) {
+
+					std::this_thread::sleep_for(1s);
 
 					current_point_i++;
 
@@ -251,6 +252,7 @@ private:
 	unsigned int num_points = 0;
 	bool endReached = true;
 	int current_point_i = 0;
+	int overide = 0.25;
 
 
 	std::vector< std::array<float, 6> > point_stack = {};
