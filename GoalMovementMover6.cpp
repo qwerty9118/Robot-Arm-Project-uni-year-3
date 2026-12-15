@@ -165,7 +165,7 @@ private:
 			int i = 0;
 			current_point_i = 0;
 
-			while(1) {
+			while(!exitProgram) {
 
 				currentPoint = point_stack[current_point_i];
 				jointdemand_1 = currentPoint[0];
@@ -239,6 +239,8 @@ private:
 					if(current_point_i > num_points - 1) {
 						current_point_i = 0;
 						endReached = true;
+						
+						exitProgram = true;
 
 						RCLCPP_INFO(this->get_logger(),"point reached: %i", current_point_i);
 					}
@@ -253,6 +255,7 @@ private:
 	bool endReached = true;
 	int current_point_i = 0;
 	int overide = 0.25;
+	bool exitProgram = false;
 
 
 	std::vector< std::array<float, 6> > point_stack = {};
