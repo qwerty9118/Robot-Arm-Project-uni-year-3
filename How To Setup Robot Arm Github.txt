@@ -127,6 +127,10 @@ so you don't reset the simulation by accident.
 
 
 
+
+Setting up git and github:
+
+
 Try:
 > git --version
 If no git installed (the command output'll error if no git):
@@ -207,6 +211,7 @@ select the src folder (CurrentGodotSIM\scripts\basic_movement\basic_movement\src
 
 
 SECRET SECTION FOR CONNECTING THE VIRTUAL MACHINE TO GIT:
+(you literally never need to do this but I figured that out after writing it)
 
 
 For robot simulation:
