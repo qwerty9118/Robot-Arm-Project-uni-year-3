@@ -53,6 +53,8 @@ source ros2
 Matlab should be running (without GUI)
 you can tell it which matlab files to run by cd'ing into the folder and type the name of the file.
 
+> cd scripts/basic_movement/basic_movement/src
+
 Set the domain nodes for ROS2 in Matlab:
 > setenv("ROS_DOMAIN_ID","0")
 > envDomainNode = ros2node("/env_domain_node")
