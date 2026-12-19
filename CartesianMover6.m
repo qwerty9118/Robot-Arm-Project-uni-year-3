@@ -36,31 +36,37 @@ rotLine = [linspace(currentRot(1), A, num)' linspace(currentRot(2), B, num)' lin
 
 %ik.SolverParameters
 weights = [0.25 0.25 0.25 1 1 1];
-initialGuess = mover6.homeConfiguration;
+initialGuess = currentConfig;%mover6.homeConfiguration;
 ik = inverseKinematics('RigidBodyTree', mover6);
 
+% nextGuess = initialGuess;
+nextGuess = mover6.homeConfiguration;
 
 for i = 1:num
-
+    
+    currentGuess = nextGuess;
+    
     Tform = trvec2tform(transLine(i,:)) * eul2tform(rotLine(i,:));
-    configSoln = ik('link6', Tform, weights, initialGuess);
-
+    configSoln = ik('link6', Tform, weights, currentGuess);
+    
+    nextGuess = configSoln;
+    
     position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
         configSoln(3).JointPosition  configSoln(4).JointPosition  ...
         configSoln(5).JointPosition  configSoln(6).JointPosition]
-
+    
     msg = ros2message(pub);
-
+    
     % msg.Name = [configSoln(1).JointName, configSoln(2).JointName, configSoln(3).JointName, configSoln(4).JointName, configSoln(5).JointName, configSoln(6).JointName];
     msg.position = position;
-
+    
     %showdetails(msg)
-
+    
     send(pub, msg);
-
+    
     pause(0.05)
     
-
+    
 end
 
 
