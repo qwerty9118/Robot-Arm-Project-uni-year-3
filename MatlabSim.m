@@ -6,12 +6,12 @@
 % sub_js = ros2subscriber(node,'/joint_states');
 % pub = ros2publisher(node,"/joint_demands", "sensor_msgs/JointState");
 
-X = 0.25;	% Forward and back
-Y = 0;		% Left and right
-Z = 0.4425;	% Up and down
-A = 0.1745;		%
-B = 1.5708;	%
-C = 0;		%
+X = 0.2;	% Forward and back (X direction of base point)
+Y = 0;		% Left and right (Y direction of base point)
+Z = 0.4425;	% Up and down (Z direction of base point)
+A = pi/2;		% Rotation about base point's X
+B = pi/2;	% Rotation about base point's Y
+C = 0;		% Rotation about base point's Z
 
 num = 1;
 
@@ -50,64 +50,66 @@ ik = inverseKinematics('RigidBodyTree', mover6);
 
 Tform = trvec2tform(transLine(1,:)) * eul2tform(rotLine(1,:));
 
-configSoln = ik('link6', Tform, weights, currentGuess);
+configSoln = ik('link6', Tform, weights, currentConfig);
 
 nextGuess = configSoln;
 
 % configSoln(1).JointPosition
 
-position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
-    configSoln(3).JointPosition  configSoln(4).JointPosition  ...
-    configSoln(5).JointPosition  configSoln(6).JointPosition]
+% position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
+%     configSoln(3).JointPosition  configSoln(4).JointPosition  ...
+%     configSoln(5).JointPosition  configSoln(6).JointPosition]
 
-currentConfig(1).JointPosition = position(1);
-currentConfig(2).JointPosition = position(2);
-currentConfig(3).JointPosition = position(3);
-currentConfig(4).JointPosition = position(4);
-currentConfig(5).JointPosition = position(5);
-currentConfig(6).JointPosition = position(6);
+% currentConfig(1).JointPosition = position(1);
+% currentConfig(2).JointPosition = position(2);
+% currentConfig(3).JointPosition = position(3);
+% currentConfig(4).JointPosition = position(4);
+% currentConfig(5).JointPosition = position(5);
+% currentConfig(6).JointPosition = position(6);
 
 
-show(mover6, currentConfig)
+% show(mover6, currentConfig)
 
 % nextGuess = initialGuess;
 % nextGuess = mover6.homeConfiguration;
 
-% for i = 1:num
-% 
-%     currentGuess = nextGuess;
-% 
-%     Tform = trvec2tform(transLine(i,:)) * eul2tform(rotLine(i,:));
-%     configSoln = ik('link6', Tform, weights, currentGuess);
-% 
-%     nextGuess = configSoln;
-% 
-%     position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
-%         configSoln(3).JointPosition  configSoln(4).JointPosition  ...
-%         configSoln(5).JointPosition  configSoln(6).JointPosition]
-% 
-% 	currentConfig(1).JointPosition = position(1);
-% 	currentConfig(2).JointPosition = position(2);
-% 	currentConfig(3).JointPosition = position(3);
-% 	currentConfig(4).JointPosition = position(4);
-% 	currentConfig(5).JointPosition = position(5);
-% 	currentConfig(6).JointPosition = position(6);
-% 	%mover6.
-% 
-% 
-%     % msg = ros2message(pub);
-% 
-%     % msg.Name = [configSoln(1).JointName, configSoln(2).JointName, configSoln(3).JointName, configSoln(4).JointName, configSoln(5).JointName, configSoln(6).JointName];
-%     % msg.position = position;
-% 
-%     % showdetails(msg)
-% 
-%     % send(pub, msg);
-% 
-%     pause(0.05)
-% 
-% 
-% end
+for i = 1:num
+
+    currentGuess = nextGuess;
+
+    Tform = trvec2tform(transLine(i,:)) * eul2tform(rotLine(i,:));
+    configSoln = ik('link6', Tform, weights, currentGuess);
+
+    nextGuess = configSoln;
+
+    position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
+        configSoln(3).JointPosition  configSoln(4).JointPosition  ...
+        configSoln(5).JointPosition  configSoln(6).JointPosition]
+
+	currentConfig(1).JointPosition = position(1);
+	currentConfig(2).JointPosition = position(2);
+	currentConfig(3).JointPosition = position(3);
+	currentConfig(4).JointPosition = position(4);
+	currentConfig(5).JointPosition = position(5);
+	currentConfig(6).JointPosition = position(6);
+	%mover6.
+	
+	show(mover6, currentConfig)
+
+
+    % msg = ros2message(pub);
+
+    % msg.Name = [configSoln(1).JointName, configSoln(2).JointName, configSoln(3).JointName, configSoln(4).JointName, configSoln(5).JointName, configSoln(6).JointName];
+    % msg.position = position;
+
+    % showdetails(msg)
+
+    % send(pub, msg);
+
+    pause(0.5)
+
+
+end
 
 
 
