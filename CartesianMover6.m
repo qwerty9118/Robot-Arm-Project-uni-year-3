@@ -1,3 +1,5 @@
+
+
 function [configSoln] = CartesianMover6(X,Y,Z,A,B,C,node,num)
 %CartesianMover6 Summary of this function goes here
 %   Detailed explanation goes here

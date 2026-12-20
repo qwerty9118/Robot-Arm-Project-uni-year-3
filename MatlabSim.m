@@ -6,14 +6,14 @@
 % sub_js = ros2subscriber(node,'/joint_states');
 % pub = ros2publisher(node,"/joint_demands", "sensor_msgs/JointState");
 
-X = 0.2;	% Forward and back (X direction of base point)
-Y = 0;		% Left and right (Y direction of base point)
-Z = 0.4425;	% Up and down (Z direction of base point)
-A = pi/2;		% Rotation about base point's X
-B = pi/2;	% Rotation about base point's Y
+X = 0.20;	% Forward and back (X direction of base point)
+Y = 0.10;		% Left and right (Y direction of base point)
+Z = 0.05;	% Up and down (Z direction of base point)
+A = 0;		% Rotation about base point's X
+B = pi;	% Rotation about base point's Y
 C = 0;		% Rotation about base point's Z
 
-num = 1;
+num = 10;
 
 mover6 = importrobot('CPMOVER6.urdf');
 
@@ -24,15 +24,15 @@ mover6 = importrobot('CPMOVER6.urdf');
 % send(pubNum, msgNum);
 
 
-%get current joint angles
-currentConfig = mover6.homeConfiguration;
-%pos = receive(sub_js).position';
-%currentConfig(1).JointPosition = pos(1);
-%currentConfig(2).JointPosition = pos(2);
-%currentConfig(3).JointPosition = pos(3);
-%currentConfig(4).JointPosition = pos(4);
-%currentConfig(5).JointPosition = pos(5);
-%currentConfig(6).JointPosition = pos(6);
+% get current joint angles
+% currentConfig = mover6.homeConfiguration;
+% pos = receive(sub_js).position';
+% currentConfig(1).JointPosition = pos(1);
+% currentConfig(2).JointPosition = pos(2);
+% currentConfig(3).JointPosition = pos(3);
+% currentConfig(4).JointPosition = pos(4);
+% currentConfig(5).JointPosition = pos(5);
+% currentConfig(6).JointPosition = pos(6);
 
 %get current XYZABC
 currentTform=getTransform(mover6,currentConfig,'link6','base_link');
@@ -74,18 +74,18 @@ nextGuess = configSoln;
 % nextGuess = mover6.homeConfiguration;
 
 for i = 1:num
-
+	
     currentGuess = nextGuess;
-
+	
     Tform = trvec2tform(transLine(i,:)) * eul2tform(rotLine(i,:));
     configSoln = ik('link6', Tform, weights, currentGuess);
-
+	
     nextGuess = configSoln;
-
+	
     position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
         configSoln(3).JointPosition  configSoln(4).JointPosition  ...
         configSoln(5).JointPosition  configSoln(6).JointPosition]
-
+	
 	currentConfig(1).JointPosition = position(1);
 	currentConfig(2).JointPosition = position(2);
 	currentConfig(3).JointPosition = position(3);
@@ -95,20 +95,20 @@ for i = 1:num
 	%mover6.
 	
 	show(mover6, currentConfig)
-
-
+	
+	
     % msg = ros2message(pub);
-
+	
     % msg.Name = [configSoln(1).JointName, configSoln(2).JointName, configSoln(3).JointName, configSoln(4).JointName, configSoln(5).JointName, configSoln(6).JointName];
     % msg.position = position;
-
+	
     % showdetails(msg)
-
+	
     % send(pub, msg);
-
+	
     pause(0.5)
-
-
+	
+	
 end
 
 
