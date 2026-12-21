@@ -68,6 +68,18 @@ nextGuess = configSoln;
 % currentConfig(6).JointPosition = position(6);
 
 
+% Check to see if close to a singularity
+
+% Method 1:
+% Multiply by jacobian to make it not go to infinity (or something)
+% Or just avoid that point by moving the desired point up a bit (or something)
+
+% Method 2:
+% Check which type of singularity (?)
+% Lock one of the joints to remove a degree of freedom
+% Calculate inverse kinematics using one less degree of freedom (using a model with one of the joints locked, I think?)
+
+
 % show(mover6, currentConfig)
 
 % nextGuess = initialGuess;

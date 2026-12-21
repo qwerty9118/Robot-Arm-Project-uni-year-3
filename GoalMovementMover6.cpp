@@ -57,7 +57,7 @@ private:
 	void timer_callback() {
 		move_my_robot();
 	}
-
+	
 	void topic_numPointsCallback(const std_msgs::msg::Int16::SharedPtr msg) 
 	{
 		num_points = msg->data;
@@ -71,7 +71,7 @@ private:
 		}
 		
 	}
-
+	
 	void topic_jointStatesCallback(const sensor_msgs::msg::JointState::SharedPtr msg) 
 	{
 		//std::cout << "Number of points in line: " << num_points;
@@ -101,7 +101,7 @@ private:
 		known_states=true;
 		//RCLCPP_INFO(this->get_logger(),"Received State %f\t%f\t%f\t%f\t%f\t%f", joint1_angle, joint2_angle, joint3_angle, joint4_angle, joint5_angle, joint6_angle);
 	}
-
+	
 	void topic_jointDemandsCallback(const sensor_msgs::msg::JointState::SharedPtr msg) 
 	{
 		
