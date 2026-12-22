@@ -19,6 +19,9 @@ To turn everything off and restart the sim if something breaks:
 Open a normal windows command window
 > wsl --shutdown
 
+The end link does display the end point as:
+pos=(X, Y, Z)  rot(deg)=(A, B, C)
+
 
 
 Startup sequence:

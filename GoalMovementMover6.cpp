@@ -224,9 +224,9 @@ private:
 				double distance2 = abs(jointdemand_2-joint2_angle);
 				double distance3 = abs(jointdemand_3-joint3_angle);
 				// TEMP
-				// double distance4 = abs(jointdemand_4-joint4_angle);
-				// double distance5 = abs(jointdemand_5-joint5_angle);
-				// double distance6 = abs(jointdemand_6-joint6_angle);
+				double distance4 = abs(jointdemand_4-joint4_angle);
+				double distance5 = abs(jointdemand_5-joint5_angle);
+				double distance6 = abs(jointdemand_6-joint6_angle);
 				// -359/359
 				// -1
 				
@@ -240,28 +240,28 @@ private:
 				if (distance3 > max_dist) {
 					max_dist = distance3;
 				}
-				// if (distance4 > max_dist) {
-				// 	max_dist = distance4;
-				// }
-				// if (distance5 > max_dist) {
-				// 	max_dist = distance5;
-				// }
-				// if (distance6 > max_dist) {
-				// 	max_dist = distance6;
-				// }
+				if (distance4 > max_dist) {
+					max_dist = distance4;
+				}
+				if (distance5 > max_dist) {
+					max_dist = distance5;
+				}
+				if (distance6 > max_dist) {
+					max_dist = distance6;
+				}
 				
 				
 				double speed1 = distance1/max_dist;
 				double speed2 = distance2/max_dist;
 				double speed3 = distance3/max_dist;
-				// double speed4 = distance4/max_dist;
-				// double speed5 = distance5/max_dist;
-				// double speed6 = distance6/max_dist;
+				double speed4 = distance4/max_dist;
+				double speed5 = distance5/max_dist;
+				double speed6 = distance6/max_dist;
 				
 				// TEMP
-				double speed4 = 1;
-				double speed5 = 1;
-				double speed6 = 1;
+				// double speed4 = 1;
+				// double speed5 = 1;
+				// double speed6 = 1;
 				
 				
 				
@@ -312,7 +312,7 @@ private:
 					}
 					if(abs(jointdemand_4-joint4_angle)<0.03) {
 						// TEMP
-						send_msg(0,"joint4");
+						// send_msg(0,"joint4");
 						// RCLCPP_INFO(this->get_logger(),"Reached point, #4");
 						reached_point_4 = true;
 					}
@@ -323,7 +323,7 @@ private:
 					}
 					if(abs(jointdemand_5-joint5_angle)<0.03) {
 						// TEMP
-						send_msg(0,"joint5");
+						// send_msg(0,"joint5");
 						// RCLCPP_INFO(this->get_logger(),"Reached point, #5");
 						reached_point_5 = true;
 					}
@@ -334,15 +334,15 @@ private:
 					}
 					if(abs(jointdemand_6-joint6_angle)<0.03) {
 						// TEMP
-						send_msg(0,"joint6");
+						// send_msg(0,"joint6");
 						// RCLCPP_INFO(this->get_logger(),"Reached point, #6");
 						reached_point_6 = true;
 					}
 				}
 				
 				// TEMP
-				// if ((reached_point_1 && reached_point_2 && reached_point_3 && reached_point_4 && reached_point_5 && reached_point_6) == true) {
-				if ((reached_point_1 && reached_point_2 && reached_point_3) == true) {
+				if ((reached_point_1 && reached_point_2 && reached_point_3 && reached_point_4 && reached_point_5 && reached_point_6) == true) {
+				// if ((reached_point_1 && reached_point_2 && reached_point_3) == true) {
 					
 					RCLCPP_INFO(this->get_logger(),"Reached point: %i", current_point_i);
 					
@@ -350,9 +350,9 @@ private:
 					send_msg(0.0,"joint2");
 					send_msg(0.0,"joint3");
 					// TEMP
-					// send_msg(0.0,"joint4");
-					// send_msg(0.0,"joint5");
-					// send_msg(0.0,"joint6");
+					send_msg(0.0,"joint4");
+					send_msg(0.0,"joint5");
+					send_msg(0.0,"joint6");
 					
 					//std::this_thread::sleep_for(2s);
 					
@@ -378,66 +378,66 @@ private:
 						
 						
 						// TEMP
-						bool notReached456 = true;
-						while (notReached456) {
+						// bool notReached456 = true;
+						// while (notReached456) {
 							
-							if (timeout_num > 200000) {
-								RCLCPP_INFO(this->get_logger(),"Robot took too long or is broken, exited program. YAY!");
+						// 	if (timeout_num > 200000) {
+						// 		RCLCPP_INFO(this->get_logger(),"Robot took too long or is broken, exited program. YAY!");
 								
-								send_msg(0,"joint1");
-								send_msg(0,"joint2");
-								send_msg(0,"joint3");
-								send_msg(0,"joint4");
-								send_msg(0,"joint5");
-								send_msg(0,"joint6");
+						// 		send_msg(0,"joint1");
+						// 		send_msg(0,"joint2");
+						// 		send_msg(0,"joint3");
+						// 		send_msg(0,"joint4");
+						// 		send_msg(0,"joint5");
+						// 		send_msg(0,"joint6");
 								
-								exitProgram = true;
-								//rclcpp::shutdown();
-								exit(0);
-							}
-							timeout_num++;
+						// 		exitProgram = true;
+						// 		//rclcpp::shutdown();
+						// 		exit(0);
+						// 	}
+						// 	timeout_num++;
 							
 							
-							if ((reached_point_4 && reached_point_5 && reached_point_6) == true) {
+						// 	if ((reached_point_4 && reached_point_5 && reached_point_6) == true) {
 								
-								notReached456 = false;
+						// 		notReached456 = false;
 								
-							}
+						// 	}
 							
 							
-							if(abs(jointdemand_4-joint4_angle)>0.03) {
-								// send_msg(overide*0.25*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
-								send_msg(overide*speed4*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
-							}
-							if(abs(jointdemand_4-joint4_angle)<0.03) {
-								// TEMP
-								send_msg(0,"joint4");
-								// RCLCPP_INFO(this->get_logger(),"Reached point, #4");
-								reached_point_4 = true;
-							}
+						// 	if(abs(jointdemand_4-joint4_angle)>0.03) {
+						// 		// send_msg(overide*0.25*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
+						// 		send_msg(overide*speed4*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
+						// 	}
+						// 	if(abs(jointdemand_4-joint4_angle)<0.03) {
+						// 		// TEMP
+						// 		send_msg(0,"joint4");
+						// 		// RCLCPP_INFO(this->get_logger(),"Reached point, #4");
+						// 		reached_point_4 = true;
+						// 	}
 							
-							if(abs(jointdemand_5-joint5_angle)>0.03) {
-								// send_msg(overide*0.1*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
-								send_msg(overide*speed5*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
-							}
-							if(abs(jointdemand_5-joint5_angle)<0.03) {
-								// TEMP
-								send_msg(0,"joint5");
-								// RCLCPP_INFO(this->get_logger(),"Reached point, #5");
-								reached_point_5 = true;
-							}
+						// 	if(abs(jointdemand_5-joint5_angle)>0.03) {
+						// 		// send_msg(overide*0.1*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
+						// 		send_msg(overide*speed5*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
+						// 	}
+						// 	if(abs(jointdemand_5-joint5_angle)<0.03) {
+						// 		// TEMP
+						// 		send_msg(0,"joint5");
+						// 		// RCLCPP_INFO(this->get_logger(),"Reached point, #5");
+						// 		reached_point_5 = true;
+						// 	}
 							
-							if(abs(jointdemand_6-joint6_angle)>0.03) {
-								// send_msg(overide*0.1*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
-								send_msg(overide*speed6*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
-							}
-							if(abs(jointdemand_6-joint6_angle)<0.03) {
-								// TEMP
-								send_msg(0,"joint6");
-								// RCLCPP_INFO(this->get_logger(),"Reached point, #6");
-								reached_point_6 = true;
-							}
-						}
+						// 	if(abs(jointdemand_6-joint6_angle)>0.03) {
+						// 		// send_msg(overide*0.1*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
+						// 		send_msg(overide*speed6*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
+						// 	}
+						// 	if(abs(jointdemand_6-joint6_angle)<0.03) {
+						// 		// TEMP
+						// 		send_msg(0,"joint6");
+						// 		// RCLCPP_INFO(this->get_logger(),"Reached point, #6");
+						// 		reached_point_6 = true;
+						// 	}
+						// }
 						
 						
 						
