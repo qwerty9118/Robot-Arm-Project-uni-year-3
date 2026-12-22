@@ -6,14 +6,14 @@
 % sub_js = ros2subscriber(node,'/joint_states');
 % pub = ros2publisher(node,"/joint_demands", "sensor_msgs/JointState");
 
-X = 0.20;	% Forward and back (X direction of base point)
-Y = 0.10;		% Left and right (Y direction of base point)
-Z = 0.05;	% Up and down (Z direction of base point)
+X = -0.2;	% Forward and back (X direction of base point)
+Y = 0.1;		% Left and right (Y direction of base point)
+Z = 0.4425;	% Up and down (Z direction of base point)
 A = 0;		% Rotation about base point's X
 B = pi;	% Rotation about base point's Y
-C = 0;		% Rotation about base point's Z
+C = pi;		% Rotation about base point's Z
 
-num = 10;
+num = 4;
 
 mover6 = importrobot('CPMOVER6.urdf');
 
@@ -25,7 +25,7 @@ mover6 = importrobot('CPMOVER6.urdf');
 
 
 % get current joint angles
-% currentConfig = mover6.homeConfiguration;
+currentConfig = mover6.homeConfiguration;
 % pos = receive(sub_js).position';
 % currentConfig(1).JointPosition = pos(1);
 % currentConfig(2).JointPosition = pos(2);
@@ -36,12 +36,12 @@ mover6 = importrobot('CPMOVER6.urdf');
 
 %get current XYZABC
 currentTform=getTransform(mover6,currentConfig,'link6','base_link');
-currentTrans=tform2trvec(currentTform)
-currentRot=tform2eul(currentTform)
+currentTrans=tform2trvec(currentTform);
+currentRot=tform2eul(currentTform);
 
 %make a line of num points
-transLine = [linspace(currentTrans(1), X, num)' linspace(currentTrans(2), Y, num)' linspace(currentTrans(3), Z, num)']
-rotLine = [linspace(currentRot(1), A, num)' linspace(currentRot(2), B, num)' linspace(currentRot(3), C, num)']
+transLine = [linspace(currentTrans(1), X, num)' linspace(currentTrans(2), Y, num)' linspace(currentTrans(3), Z, num)'];
+rotLine = [linspace(currentRot(1), A, num)' linspace(currentRot(2), B, num)' linspace(currentRot(3), C, num)'];
 
 %ik.SolverParameters
 weights = [0.25 0.25 0.25 1 1 1];
@@ -96,7 +96,7 @@ for i = 1:num
 	
     position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
         configSoln(3).JointPosition  configSoln(4).JointPosition  ...
-        configSoln(5).JointPosition  configSoln(6).JointPosition]
+        configSoln(5).JointPosition  configSoln(6).JointPosition];
 	
 	currentConfig(1).JointPosition = position(1);
 	currentConfig(2).JointPosition = position(2);
@@ -106,7 +106,15 @@ for i = 1:num
 	currentConfig(6).JointPosition = position(6);
 	%mover6.
 	
-	show(mover6, currentConfig)
+	
+	geoJacob = geometricJacobian(mover6, currentConfig, "link6");
+	singularValues = svd(geoJacob);
+	if singularValues(6) <= 0.005
+		
+	end
+	
+	
+	show(mover6, currentConfig);
 	
 	
     % msg = ros2message(pub);

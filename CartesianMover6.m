@@ -29,12 +29,15 @@ currentConfig(6).JointPosition = pos(6);
 
 %get current XYZABC
 currentTform=getTransform(mover6,currentConfig,'link6','base_link');
-currentTrans=tform2trvec(currentTform)
-currentRot=tform2eul(currentTform)
+currentTrans=tform2trvec(currentTform);
+currentRot=tform2eul(currentTform);
+
+%fix the number >:(
+num = num + 1;
 
 %make a line of num points
-transLine = [linspace(currentTrans(1), X, num)' linspace(currentTrans(2), Y, num)' linspace(currentTrans(3), Z, num)']
-rotLine = [linspace(currentRot(1), A, num)' linspace(currentRot(2), B, num)' linspace(currentRot(3), C, num)']
+transLine = [linspace(currentTrans(1), X, num)' linspace(currentTrans(2), Y, num)' linspace(currentTrans(3), Z, num)'];
+rotLine = [linspace(currentRot(1), A, num)' linspace(currentRot(2), B, num)' linspace(currentRot(3), C, num)'];
 
 %ik.SolverParameters
 weights = [0.25 0.25 0.25 1 1 1];
@@ -44,7 +47,7 @@ ik = inverseKinematics('RigidBodyTree', mover6);
 % nextGuess = initialGuess;
 nextGuess = mover6.homeConfiguration;
 
-for i = 1:num
+for i = 2:num
     
     currentGuess = nextGuess;
     
