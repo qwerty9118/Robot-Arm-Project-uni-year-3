@@ -73,6 +73,13 @@ Extra commands for our code:
 > Unbork(envDomainNode)
 
 
+Todo:
+PUT ENVDOMAINNODE IN MATLAB SCRIPT! IT WORKS FINE!
+Make jerk control via trapezium work
+Instead of cycles of the while loop, make the timer work on delta and real time.
+
+
+
 
 Building and running C++:
 

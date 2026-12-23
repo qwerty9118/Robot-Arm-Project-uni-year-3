@@ -58,18 +58,11 @@ private:
 		move_my_robot();
 	}
 	
+	// Recieves and stores the number of points that Matlab will send over.
 	void topic_numPointsCallback(const std_msgs::msg::Int16::SharedPtr msg) 
 	{
 		num_points = msg->data;
 		RCLCPP_INFO(this->get_logger(),"Number of points: %i", num_points);
-		
-		// if (num_points > 1) {
-		// 	reset_points = 1;
-		// }
-		// else {
-		// 	reset_points = 0;
-		// }
-		
 	}
 	
 	void topic_jointStatesCallback(const sensor_msgs::msg::JointState::SharedPtr msg) 
@@ -107,6 +100,9 @@ private:
 		
 		std::array<float, 6> new_point;
 		
+		
+		// If we get new points, reset all variables to default.
+		
 		if (point_stack.size() == 0) {
 			endReached = false;
 		}
@@ -121,7 +117,7 @@ private:
 			
 		}
 		
-		
+		// Record a new point, joint angle by joint angle.
 		int i = 0;
 		for(std::vector<double>::const_iterator it = msg->position.begin(); it != msg->position.end(); ++it) {
 			if(i>=0 && i <= 5) {
@@ -130,6 +126,7 @@ private:
 			i++;
 		}
 		
+		// Push the new joint to the point_stack.
 		point_stack.push_back(new_point);
 		
 		RCLCPP_INFO(this->get_logger(),"%i\t%f", (int) point_stack.size(),new_point[1]);
@@ -164,12 +161,16 @@ private:
 		// jointdemand_3=0.2;
 		// jointdemand_4=0.2;
 		// jointdemand_5=0.2;
-		// jointdemand_6=0.2;
+		// jointdemand_6=0.2;'
 		
+		
+		// Main part of the code
 		
 		
 		
 		if(known_states && desired_states) {
+			
+			// Initialize variables to default and/or current values.
 			
 			//int i = 0;
 			current_point_i = reset_points;
@@ -196,12 +197,15 @@ private:
 			bool stop_joints = false;
 			
 			
+			// Main while loop
 			while(!exitProgram) {
 				
 				// RCLCPP_INFO(this->get_logger(),"Current joint angles: %f, %f, %f, %f, %f, %f", joint1_angle, joint2_angle, joint3_angle, joint4_angle, joint5_angle, joint6_angle);
 				
+				// This makes sure that the code stops if it has run longer than it should.
 				if (timeout_num > 200000) {
 					
+					// If the code has taken too long, try and head straight for the endpoint to try and avoid stopping in a broken state.
 					if (timeout_num_2 == false) {
 						
 						RCLCPP_INFO(this->get_logger(),"Took too long, heading for endpoint.");
@@ -217,10 +221,11 @@ private:
 						
 						timeout_num_2 = true;
 						
-						timeout_num = 100000;
+						timeout_num = 150000;
 						
 					}
 					
+					// If the robot can't reach a non-broken state, stop everything.
 					else if (timeout_num_2 == true) {
 						
 						RCLCPP_INFO(this->get_logger(),"Robot took too long or is broken, exited program. YAY!");
@@ -248,7 +253,7 @@ private:
 				
 				
 				
-				
+				// Find the distance from the current angle to the desired angle for each motor.
 				
 				double distance1 = abs(jointdemand_1-joint1_angle);
 				double distance2 = abs(jointdemand_2-joint2_angle);
@@ -259,8 +264,7 @@ private:
 				// -359/359
 				// -1
 				
-				// Get fastest motor speed, divide by that instead of 360 later.
-				
+				// Get fastest motor speed so that at least one motor is moving at max speed at all times.
 				double max_dist = distance1;
 				
 				if (distance2 > max_dist) {
@@ -279,7 +283,7 @@ private:
 					max_dist = distance6;
 				}
 				
-				
+				// Get speeds for each motor.
 				double speed1 = distance1/max_dist;
 				double speed2 = distance2/max_dist;
 				double speed3 = distance3/max_dist;
@@ -291,6 +295,13 @@ private:
 				
 				
 				if(endReached == false) {
+					
+					// Send messages to all motors to direct them towards the desired angles.
+					// If a motor has reached its desired angle, it sets it's reached_point variable to true,
+					// so that the code knows they have all gotten to their desired angle at some point
+					// (and therefore must be at least close to their desired angle when moving to the next position)
+					// Also stops the joints when they reach their desired positions when on the last point,
+					// or when a setting is enabled.
 					
 					if(abs(jointdemand_1-joint1_angle)>0.03) {
 						// send_msg(overide*0.25*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
