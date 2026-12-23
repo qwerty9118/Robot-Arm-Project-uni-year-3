@@ -193,7 +193,7 @@ private:
 			
 			
 			// THIS MAKES THE JOINTS STOP IF THEY HAVE REACHED EACH POINT
-			bool stop_joints = true;
+			bool stop_joints = false;
 			
 			
 			while(!exitProgram) {
@@ -206,7 +206,14 @@ private:
 						
 						RCLCPP_INFO(this->get_logger(),"Took too long, heading for endpoint.");
 						
-						current_point_i = num_points;
+						reached_point_1 = true;
+						reached_point_2 = true;
+						reached_point_3 = true;
+						reached_point_4 = true;
+						reached_point_5 = true;
+						reached_point_6 = true;
+						
+						current_point_i = num_points - 2;
 						
 						timeout_num_2 = true;
 						

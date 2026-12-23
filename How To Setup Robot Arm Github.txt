@@ -70,6 +70,8 @@ Extra commands for our code:
 > CartesianMover6(0.35, 0.15, 0.3, 0, pi, 0, envDomainNode, 1)
 > CartesianMover6(0.35, -0.15, 0.3, 0, pi/2, 0, envDomainNode, 1)
 
+> Unbork(envDomainNode)
+
 
 
 Building and running C++:

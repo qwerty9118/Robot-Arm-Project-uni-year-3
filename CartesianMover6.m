@@ -1,20 +1,22 @@
 
 
-function [configSoln] = CartesianMover6(X,Y,Z,A,B,C,node,num)
+function [configSoln] = CartesianMover6(X,Y,Z,A,B,C,node)
 %CartesianMover6 Summary of this function goes here
 %   Detailed explanation goes here
+
+% Set the distance between points (controls how many points are created)
+num2 = 6;
+
 
 % Subscribe to joint_states, create publisher
 sub_js = ros2subscriber(node,'/joint_states');
 pub = ros2publisher(node,"/joint_demands", "sensor_msgs/JointState");
 
-mover6 = importrobot('CPMOVER6.urdf');
-
-% Publish number of points in line
+% Subscribe to num_points, create publisher
 pubNum = ros2publisher(node,"/num_points", "std_msgs/Int16");
 msgNum = ros2message(pubNum);
-msgNum.data = int16(num);
-send(pubNum, msgNum);
+
+mover6 = importrobot('CPMOVER6.urdf');
 
 
 %get current joint angles
@@ -31,6 +33,17 @@ currentConfig(6).JointPosition = pos(6);
 currentTform=getTransform(mover6,currentConfig,'link6','base_link');
 currentTrans=tform2trvec(currentTform);
 currentRot=tform2eul(currentTform);
+
+matA = [currentTrans(1), currentTrans(2), currentTrans(3)];
+matB = [X, Y, Z];
+
+diffCM = norm(matA - matB)*100
+
+num = floor(diffCM/num2) +1
+
+% Publish number of points in line
+msgNum.data = int16(num);
+send(pubNum, msgNum);
 
 %fix the number >:(
 num = num + 1;
@@ -57,9 +70,28 @@ for i = 2:num
     nextGuess = configSoln;
     
     position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
-        configSoln(3).JointPosition  configSoln(4).JointPosition  ...
-        configSoln(5).JointPosition  configSoln(6).JointPosition]
+				configSoln(3).JointPosition  configSoln(4).JointPosition  ...
+				configSoln(5).JointPosition  configSoln(6).JointPosition]
+	
+	
+	
+	tooCloseToPi = any(abs(position) > 2.6);
     
+	if tooCloseToPi
+		
+		disp("Bork has run :(");
+		
+		configSoln = currentGuess;
+		
+		nextGuess = configSoln;
+    	
+    	position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
+					configSoln(3).JointPosition  configSoln(4).JointPosition  ...
+					configSoln(5).JointPosition  configSoln(6).JointPosition]
+		
+	end
+	
+	
     msg = ros2message(pub);
     
     % msg.Name = [configSoln(1).JointName, configSoln(2).JointName, configSoln(3).JointName, configSoln(4).JointName, configSoln(5).JointName, configSoln(6).JointName];
