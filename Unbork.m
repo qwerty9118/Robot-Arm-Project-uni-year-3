@@ -1,15 +1,19 @@
 
 
-function [configSoln] = Unbork(node)
+function [configSoln] = Unbork()
 %Unbork Sets robot to home position
 
 
+% Sets up the domain node every time the command is run.
+envDomainNode = ros2node("/env_domain_node")
+
+
 % Subscribe to joint_states, create publisher
-sub_js = ros2subscriber(node,'/joint_states');
-pub = ros2publisher(node,"/joint_demands", "sensor_msgs/JointState");
+sub_js = ros2subscriber(envDomainNode,'/joint_states');
+pub = ros2publisher(envDomainNode,"/joint_demands", "sensor_msgs/JointState");
 
 % Subscribe to num_points, create publisher
-pubNum = ros2publisher(node,"/num_points", "std_msgs/Int16");
+pubNum = ros2publisher(envDomainNode,"/num_points", "std_msgs/Int16");
 msgNum = ros2message(pubNum);
 
 % mover6 = importrobot('CPMOVER6.urdf');

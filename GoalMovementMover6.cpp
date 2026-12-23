@@ -301,10 +301,9 @@ private:
 					// so that the code knows they have all gotten to their desired angle at some point
 					// (and therefore must be at least close to their desired angle when moving to the next position)
 					// Also stops the joints when they reach their desired positions when on the last point,
-					// or when a setting is enabled.
+					// or when a setting (stop_joints) is enabled.
 					
 					if(abs(jointdemand_1-joint1_angle)>0.03) {
-						// send_msg(overide*0.25*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
 						send_msg(overide*speed1*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
 					}
 					if(abs(jointdemand_1-joint1_angle)<0.03) {
@@ -316,7 +315,6 @@ private:
 					}
 					
 					if(abs(jointdemand_2-joint2_angle)>0.03) {
-						// send_msg(overide*0.25*(jointdemand_2-joint2_angle)/abs(jointdemand_2-joint2_angle), "joint2");
 						send_msg(overide*speed2*(jointdemand_2-joint2_angle)/abs(jointdemand_2-joint2_angle), "joint2");
 					}
 					if(abs(jointdemand_2-joint2_angle)<0.03) {
@@ -328,7 +326,6 @@ private:
 					}
 					
 					if(abs(jointdemand_3-joint3_angle)>0.03) {
-						// send_msg(overide*0.25*(jointdemand_3-joint3_angle)/abs(jointdemand_3-joint3_angle), "joint3");
 						send_msg(overide*speed3*(jointdemand_3-joint3_angle)/abs(jointdemand_3-joint3_angle), "joint3");
 					}
 					if(abs(jointdemand_3-joint3_angle)<0.03) {
@@ -340,7 +337,6 @@ private:
 					}
 					
 					if(abs(jointdemand_4-joint4_angle)>0.03) {
-						// send_msg(overide*0.25*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
 						send_msg(overide*speed4*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
 					}
 					if(abs(jointdemand_4-joint4_angle)<0.03) {
@@ -352,7 +348,6 @@ private:
 					}
 					
 					if(abs(jointdemand_5-joint5_angle)>0.03) {
-						// send_msg(overide*0.1*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
 						send_msg(overide*speed5*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
 					}
 					if(abs(jointdemand_5-joint5_angle)<0.03) {
@@ -364,7 +359,6 @@ private:
 					}
 					
 					if(abs(jointdemand_6-joint6_angle)>0.03) {
-						// send_msg(overide*0.1*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
 						send_msg(overide*speed6*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
 					}
 					if(abs(jointdemand_6-joint6_angle)<0.03) {
@@ -377,10 +371,14 @@ private:
 					
 				}
 				
+				
+				// If all motors have reached their desired angles, then go to the next point.
+				
 				if ((reached_point_1 && reached_point_2 && reached_point_3 && reached_point_4 && reached_point_5 && reached_point_6) == true) {
 					
 					RCLCPP_INFO(this->get_logger(),"Reached point: %i", current_point_i+1);
 					
+					// Stop the motors if stop_joints is enabled.
 					if (stop_joints) {
 						send_msg(0.0,"joint1");
 						send_msg(0.0,"joint2");
@@ -391,13 +389,10 @@ private:
 						std::this_thread::sleep_for(3s);
 					}
 					
-					
+					// Next point
 					current_point_i++;
-					//exitProgram = true;
-					//rclcpp::shutdown();
-					//exit(0);
 					
-					
+					// Reset the reached_point detection variables.
 					reached_point_1 = false;
 					reached_point_2 = false;
 					reached_point_3 = false;
@@ -405,8 +400,10 @@ private:
 					reached_point_5 = false;
 					reached_point_6 = false;
 					
-					
+					// Check to see if we have reached the end of the list of points.
 					if(current_point_i >= num_points) {
+						
+						// Just exit the program if we have reached the last point.
 						
 						RCLCPP_INFO(this->get_logger(),"END - final point reached");
 						
@@ -427,6 +424,7 @@ private:
 						exit(0);
 					}
 					
+					// If we have not reached the last point, get the new joint demands of the next point.
 					currentPoint = point_stack[current_point_i];
 					jointdemand_1 = currentPoint[0];
 					jointdemand_2 = currentPoint[1];
@@ -441,6 +439,7 @@ private:
 			loop_rate.sleep();
 		}
 	}
+	// Setup variables
 	bool known_states = false;
 	bool desired_states = false;
 	int num_points = 0;

@@ -64,17 +64,16 @@ Set the domain nodes for ROS2 in Matlab:
 > envDomainNode = ros2node("/env_domain_node")
 
 Extra commands for our code:
-> CartesianMover6(0.25, 0, 0.4425, 0, pi/2, 0, envDomainNode)
-> CartesianMover6deg(0.25, 0, 0.4425, 0, 90, 0, envDomainNode)
+> CartesianMover6(0.25, 0, 0.4425, 0, pi/2, 0)
+> CartesianMover6deg(0.25, 0, 0.4425, 0, 90, 0)
 
-> CartesianMover6(0.35, 0.15, 0.3, 0, pi, 0, envDomainNode)
-> CartesianMover6(0.35, -0.15, 0.3, 0, pi/2, 0, envDomainNode)
+> CartesianMover6(0.35, 0.15, 0.3, 0, pi, 0)
+> CartesianMover6(0.35, -0.15, 0.3, 0, pi/2, 0)
 
-> Unbork(envDomainNode)
+> Unbork()
 
 
 Todo:
-PUT ENVDOMAINNODE IN MATLAB SCRIPT! IT WORKS FINE!
 Make jerk control via trapezium work
 Instead of cycles of the while loop, make the timer work on delta and real time.
 
