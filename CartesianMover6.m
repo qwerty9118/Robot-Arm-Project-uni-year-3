@@ -83,7 +83,8 @@ for i = 2:num
 		
 		configSoln = currentGuess;
 		
-		nextGuess = configSoln;
+		% nextGuess = configSoln;
+		nextGuess = mover6.homeConfiguration;
     	
     	position = [configSoln(1).JointPosition  configSoln(2).JointPosition  ...
 					configSoln(3).JointPosition  configSoln(4).JointPosition  ...
