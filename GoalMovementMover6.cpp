@@ -255,17 +255,17 @@ private:
 				
 				// Find the distance from the current angle to the desired angle for each motor.
 				
-				double distance1 = abs(jointdemand_1-joint1_angle);
-				double distance2 = abs(jointdemand_2-joint2_angle);
-				double distance3 = abs(jointdemand_3-joint3_angle);
-				double distance4 = abs(jointdemand_4-joint4_angle);
-				double distance5 = abs(jointdemand_5-joint5_angle);
-				double distance6 = abs(jointdemand_6-joint6_angle);
+				distance1 = abs(jointdemand_1-joint1_angle);
+				distance2 = abs(jointdemand_2-joint2_angle);
+				distance3 = abs(jointdemand_3-joint3_angle);
+				distance4 = abs(jointdemand_4-joint4_angle);
+				distance5 = abs(jointdemand_5-joint5_angle);
+				distance6 = abs(jointdemand_6-joint6_angle);
 				// -359/359
 				// -1
 				
 				// Get fastest motor speed so that at least one motor is moving at max speed at all times.
-				double max_dist = distance1;
+				max_dist = distance1;
 				
 				if (distance2 > max_dist) {
 					max_dist = distance2;
@@ -284,12 +284,12 @@ private:
 				}
 				
 				// Get speeds for each motor.
-				double speed1 = distance1/max_dist;
-				double speed2 = distance2/max_dist;
-				double speed3 = distance3/max_dist;
-				double speed4 = distance4/max_dist;
-				double speed5 = distance5/max_dist;
-				double speed6 = distance6/max_dist;
+				speed1 = distance1/max_dist;
+				speed2 = distance2/max_dist;
+				speed3 = distance3/max_dist;
+				speed4 = distance4/max_dist;
+				speed5 = distance5/max_dist;
+				speed6 = distance6/max_dist;
 				
 				
 				
@@ -452,6 +452,10 @@ private:
 	bool timeout_num_2 = false;
 	
 	bool reached_point_1 = false, reached_point_2 = false, reached_point_3 = false, reached_point_4 = false, reached_point_5 = false, reached_point_6 = false;
+	
+	double max_dist;
+	double distance1, distance2, distance3, distance4, distance5, distance6;
+	double speed1, speed2, speed3, speed4, speed5, speed6;
 	
 	
 	std::vector< std::array<float, 6> > point_stack = {};
