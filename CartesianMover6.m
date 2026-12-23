@@ -1,12 +1,8 @@
 
 
-function [configSoln] = CartesianMover6(X,Y,Z,A,B,C)
+function [configSoln] = CartesianMover6(X,Y,Z,A,B,C, envDomainNode)
 % CartesianMover6 - Function to move the end effector to the given position and rotation.
 %   This function takes in 
-	
-	
-	% Sets up the domain node every time the command is run.
-	envDomainNode = ros2node("/env_domain_node")
 	
 	
 	% Set the distance between points (controls how many points are created)
@@ -65,8 +61,8 @@ function [configSoln] = CartesianMover6(X,Y,Z,A,B,C)
 	initialGuess = currentConfig;%mover6.homeConfiguration;
 	ik = inverseKinematics('RigidBodyTree', mover6);
 	
-	% nextGuess = initialGuess;
-	nextGuess = mover6.homeConfiguration;
+	nextGuess = initialGuess;
+	% nextGuess = mover6.homeConfiguration;
 	
 	% Go through each point in the line and solve the inverse kinematics for each point.
 	for i = 2:num

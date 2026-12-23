@@ -1,11 +1,7 @@
 
 
-function [configSoln] = Unbork()
+function [configSoln] = Unbork(envDomainNode)
 %Unbork Sets robot to home position
-
-
-% Sets up the domain node every time the command is run.
-envDomainNode = ros2node("/env_domain_node")
 
 
 % Subscribe to joint_states, create publisher
