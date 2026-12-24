@@ -306,38 +306,34 @@ private:
 				displacement5 = ((double)current_point_i/num_points)*100.0 + std::min(1.0, std::max(0.0, 1.0 - (jointdemand_5 - joint5_angle)/(jointdemand_5-start_angle5)))*(100.0/num_points);
 				displacement6 = ((double)current_point_i/num_points)*100.0 + std::min(1.0, std::max(0.0, 1.0 - (jointdemand_6 - joint6_angle)/(jointdemand_6-start_angle6)))*(100.0/num_points);
 				
-				if(timeout_num % 400 == 0){
+				
+				
+				disp_speed_1 = (getSpeed(displacement1)*1 + prev_disp_speed_1*4) / 5;
+				prev_disp_speed_1 = disp_speed_1;
+				
+				disp_speed_2 = (getSpeed(displacement2)*1 + prev_disp_speed_2*4) / 5;
+				prev_disp_speed_2 = disp_speed_2;
+				
+				disp_speed_3 = (getSpeed(displacement3)*1 + prev_disp_speed_3*4) / 5;
+				prev_disp_speed_3 = disp_speed_3;
+				
+				disp_speed_4 = (getSpeed(displacement4)*1 + prev_disp_speed_4*4) / 5;
+				prev_disp_speed_4 = disp_speed_4;
+				
+				disp_speed_5 = (getSpeed(displacement5)*1 + prev_disp_speed_5*4) / 5;
+				prev_disp_speed_5 = disp_speed_5;
+				
+				disp_speed_6 = (getSpeed(displacement6)*1 + prev_disp_speed_6*4) / 5;
+				prev_disp_speed_6 = disp_speed_6;
+				
+				
+				
+				// if(timeout_num % 400 == 0){
 					// RCLCPP_INFO(this->get_logger(),"Current point: %i     Amount through: %f", current_point_i, 1.0 - (jointdemand_1-joint1_angle)/(jointdemand_1-start_angle1));
 					// RCLCPP_INFO(this->get_logger(),"jointdemand_1: %f    joint1_angle: %f    start_angle1: %f", jointdemand_1, joint1_angle, start_angle1);
-					RCLCPP_INFO(this->get_logger(),"displacement3: %f", displacement3);
-				}
-				// min(max(0, ), 1)
-				
-				
-				// displacement1 = ((double)current_point_i/num_points)*100.0;
-				// displacement2 = ((double)current_point_i/num_points)*100.0;
-				// displacement3 = ((double)current_point_i/num_points)*100.0;
-				// displacement4 = ((double)current_point_i/num_points)*100.0;
-				// displacement5 = ((double)current_point_i/num_points)*100.0;
-				// displacement6 = ((double)current_point_i/num_points)*100.0;
-				// RCLCPP_INFO(this->get_logger(),"Location: %f", displacement1);
-				
-				
-				
-				// Current point = 1
-				// Num points = 10
-				// Joint demand = 90
-				// Joint angle = 45
-				// Start angle = 0
-				
-				// displacement = (1/10)*100 + ((90-1) / (90-0)) * (1/10)*100
-				// = 10 + (89/90)*10
-				// = 19ish
-				
-				// = (1/10)*100 + ((90-45) / (90-0)) * (1/10)*100
-				// = 10 + 45/90 * 10
-				// = 15
-				
+					// RCLCPP_INFO(this->get_logger(),"displacement3: %f", displacement3);
+					RCLCPP_INFO(this->get_logger(),"disp_speed_3: %f", disp_speed_3);
+				// }
 				
 				
 				
@@ -351,7 +347,7 @@ private:
 					// or when a setting (stop_joints) is enabled.
 					
 					if(abs(jointdemand_1-joint1_angle)>0.03) {
-						send_msg(overide*getSpeed(displacement1)*speed1*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
+						send_msg(overide*disp_speed_1*speed1*(jointdemand_1-joint1_angle)/abs(jointdemand_1-joint1_angle), "joint1");
 					}
 					if(abs(jointdemand_1-joint1_angle)<0.03) {
 						if(stop_joints || current_point_i == num_points - 1) {
@@ -362,7 +358,7 @@ private:
 					}
 					
 					if(abs(jointdemand_2-joint2_angle)>0.03) {
-						send_msg(overide*getSpeed(displacement2)*speed2*(jointdemand_2-joint2_angle)/abs(jointdemand_2-joint2_angle), "joint2");
+						send_msg(overide*disp_speed_2*speed2*(jointdemand_2-joint2_angle)/abs(jointdemand_2-joint2_angle), "joint2");
 					}
 					if(abs(jointdemand_2-joint2_angle)<0.03) {
 						if(stop_joints || current_point_i == num_points - 1) {
@@ -373,7 +369,7 @@ private:
 					}
 					
 					if(abs(jointdemand_3-joint3_angle)>0.03) {
-						send_msg(overide*getSpeed(displacement3)*speed3*(jointdemand_3-joint3_angle)/abs(jointdemand_3-joint3_angle), "joint3");
+						send_msg(overide*disp_speed_3*speed3*(jointdemand_3-joint3_angle)/abs(jointdemand_3-joint3_angle), "joint3");
 					}
 					if(abs(jointdemand_3-joint3_angle)<0.03) {
 						if(stop_joints || current_point_i == num_points - 1) {
@@ -384,7 +380,7 @@ private:
 					}
 					
 					if(abs(jointdemand_4-joint4_angle)>0.03) {
-						send_msg(overide*getSpeed(displacement4)*speed4*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
+						send_msg(overide*disp_speed_4*speed4*(jointdemand_4-joint4_angle)/abs(jointdemand_4-joint4_angle), "joint4");
 					}
 					if(abs(jointdemand_4-joint4_angle)<0.03) {
 						if(stop_joints || current_point_i == num_points - 1) {
@@ -395,7 +391,7 @@ private:
 					}
 					
 					if(abs(jointdemand_5-joint5_angle)>0.03) {
-						send_msg(overide*getSpeed(displacement5)*speed5*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
+						send_msg(overide*disp_speed_5*speed5*(jointdemand_5-joint5_angle)/abs(jointdemand_5-joint5_angle), "joint5");
 					}
 					if(abs(jointdemand_5-joint5_angle)<0.03) {
 						if(stop_joints || current_point_i == num_points - 1) {
@@ -406,7 +402,7 @@ private:
 					}
 					
 					if(abs(jointdemand_6-joint6_angle)>0.03) {
-						send_msg(overide*getSpeed(displacement6)*speed6*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
+						send_msg(overide*disp_speed_6*speed6*(jointdemand_6-joint6_angle)/abs(jointdemand_6-joint6_angle), "joint6");
 					}
 					if(abs(jointdemand_6-joint6_angle)<0.03) {
 						if(stop_joints || current_point_i == num_points - 1) {
@@ -503,25 +499,28 @@ private:
 		
 		double speed = 0.25;
 		
-		if (location > 99) {
-			location = 99;
+		if (location > 99.9) {
+			location = 99.9;
 		}
 		else if (location < 1) {
 			location = 1;
 		}
 		
-		if (location < 20) {
-			speed = (1.0/20.0) * location;
+		if (location < 30) {
+			speed = (1.0/30.0) * location;
 		}
-		else if (location < 80) {
+		else if (location < 68) {
 			speed = 1.0;
 		}
+		else if (location < 98) {
+			speed = (1.0/30.0) * (98 - location);
+		}
 		else if (location < 100) {
-			speed = (1.0/20.0) * (100 - location);
+			speed = 0.3/20;
 		}
 		
-		if (speed < 2.0/20.0) {
-			speed = 2.0/20.0;
+		if (speed < 0.5/20.0) {
+			speed = 0.5/20.0;
 		}
 		
 		// RCLCPP_INFO(this->get_logger(),"Speed: %f", speed);
@@ -541,7 +540,7 @@ private:
 	int reset_points = 0;
 	bool endReached = true;
 	int current_point_i = 0;
-	double overide = 0.5;
+	double overide = 0.25;
 	bool exitProgram = false;
 	int timeout_num = 0;
 	bool timeout_num_2 = false;
@@ -553,6 +552,8 @@ private:
 	double speed1, speed2, speed3, speed4, speed5, speed6;
 	double displacement1, displacement2, displacement3, displacement4, displacement5, displacement6;
 	double start_angle1, start_angle2, start_angle3, start_angle4, start_angle5, start_angle6;
+	double disp_speed_1, disp_speed_2, disp_speed_3, disp_speed_4, disp_speed_5, disp_speed_6;
+	double prev_disp_speed_1 = 0.1, prev_disp_speed_2 = 0.1, prev_disp_speed_3 = 0.1, prev_disp_speed_4 = 0.1, prev_disp_speed_5 = 0.1, prev_disp_speed_6 = 0.1;
 	
 	
 	std::vector< std::array<float, 6> > point_stack = {};

@@ -78,11 +78,11 @@ Command to
 
 
 Todo:
-Make jerk control
 Instead of cycles of the while loop, make the timer work on delta and real time.
 Check robot tries to clip inside itself
 Check robot tries to clip inside floor
 Check robot can go back to home position (should always be able to do this)
+UPLOAD THE CODE TO BLACKBOARD
 
 
 
