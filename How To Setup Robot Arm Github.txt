@@ -73,12 +73,17 @@ Extra commands for our code:
 > CartesianMover6(0.35, 0.15, 0.3, 0, pi, 0, envDomainNode)
 > CartesianMover6(0.35, -0.15, 0.3, 0, pi/2, 0, envDomainNode)
 
+Command to 
 > Unbork(envDomainNode)
 
 
 Todo:
-Make jerk control via trapezium work
+Make jerk control
 Instead of cycles of the while loop, make the timer work on delta and real time.
+Check robot tries to clip inside itself
+Check robot tries to clip inside floor
+Check robot can go back to home position (should always be able to do this)
+
 
 
 
@@ -91,6 +96,39 @@ source ros2
 > colcon build --packages-select basic_movement
 > source install/setup.bash
 > ros2 run basic_movement GoalMovementMover6
+
+
+
+
+
+
+
+
+Making the robot move to a position (need to run these commands in sequence every time):
+
+C++ terminal:
+> ros2 run basic_movement GoalMovementMover6
+
+Matlab terminal:
+> envDomainNode = ros2node("/env_domain_node")
+ANY ONE OF THE FOLLOWING MATLAB COMMANDS:
+
+> CartesianMover6(X, Y, Z, A, B, C, envDomainNode)
+	Tells the robot to go to X,Y,Z, A,B,C (in radians)
+> CartesianMover6deg(X, Y, Z, A, B, C, envDomainNode)
+	Tells the robot to go to X,Y,Z, A,B,C (in degrees)
+> Unbork(envDomainNode)
+	Tells the robot to go to the home position.
+
+
+
+
+
+
+
+
+
+
 
 
 
